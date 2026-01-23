@@ -1,14 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Static export for deployment
-  output: 'export',
-  trailingSlash: true,
+  // NOTE: Removed 'output: export' to enable API routes for Vercel deployment
+  // Static export was used for S3/CloudFront but Vercel handles Next.js natively
   images: {
     unoptimized: true
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
   },
   typescript: {
     ignoreBuildErrors: true,

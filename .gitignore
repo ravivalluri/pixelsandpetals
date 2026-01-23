@@ -261,6 +261,7 @@ QWEN.md
 .env
 .env.local
 .env.production
+.env*.local
 
 # terraform
 .terraform/
@@ -276,6 +277,7 @@ CONTENT_MIGRATION.md
 DEPLOYMENT.md
 DYNAMIC_CONTENT_IMPLEMENTATION.md
 MOBILE_INTEGRATION.md
+MIGRATION_TO_VERCEL_SUPABASE.md
 
 # txt files
 deployment-info.txt

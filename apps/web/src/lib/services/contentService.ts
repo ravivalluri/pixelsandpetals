@@ -1,14 +1,18 @@
 import { ContentItem, CreateContentItem, UpdateContentItem, ApiResponse } from '../types/content';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+// Use relative paths for API routes (same Next.js app)
+// Falls back to external URL for backwards compatibility during migration
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || '';
 
 class ContentServiceClass {
   private async request<T>(
     endpoint: string,
     options: RequestInit = {}
   ): Promise<ApiResponse<T>> {
+    const url = `${API_BASE_URL}${endpoint}`;
+    console.log('[ContentService] Fetching:', url);
     try {
-      const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      const response = await fetch(url, {
         ...options,
         headers: {
           'Content-Type': 'application/json',

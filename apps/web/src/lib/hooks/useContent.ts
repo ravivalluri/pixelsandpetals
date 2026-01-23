@@ -71,6 +71,8 @@ export function useContent(options: UseContentOptions = {}) {
   }, []);
 
   useEffect(() => {
+    // Only fetch on client side to avoid SSR fetch errors
+    if (typeof window === 'undefined') return;
     if (options.autoFetch !== false) {
       fetchContent();
     }
@@ -116,6 +118,8 @@ export function useContentItem(id?: string, slug?: string, type?: string) {
   }, [id, slug, type]);
 
   useEffect(() => {
+    // Only fetch on client side to avoid SSR fetch errors
+    if (typeof window === 'undefined') return;
     fetchContent();
   }, [fetchContent]);
 

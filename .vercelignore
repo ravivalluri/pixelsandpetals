@@ -1,0 +1,22 @@
+# Ignore infrastructure (Terraform, AWS)
+infrastructure/
+
+# Ignore mobile app
+apps/mobile/
+
+# Ignore root node_modules (Vercel installs its own)
+node_modules/
+
+# Ignore shared packages for now (empty)
+packages/
+
+# Ignore build caches
+.next/
+*.pack
+
+# Ignore local env files
+.env.local
+.env.*.local
+
+# Ignore git
+.git/
